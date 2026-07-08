@@ -1,59 +1,56 @@
+import { Link } from "react-router-dom";
 import Logo from "./Logo";
-import Container from "../ui/Container";
+import { useCart } from "../../context/CartContext";
 
 export default function Navbar() {
+    const { cart } = useCart();
+
     return (
         <header className="sticky top-0 z-50 border-b border-slate-800 bg-[#020817]/90 backdrop-blur-xl">
-            <Container>
-                <div className="flex items-center justify-between py-6">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
 
-                    <Logo />
+                <Logo />
 
-                    <nav className="hidden lg:flex items-center gap-10 font-medium">
+                <nav className="hidden lg:flex items-center gap-8 font-medium">
 
-                        <a
-                            href="#"
-                            className="text-emerald-400 border border-emerald-400 rounded-lg px-3 py-1"
-                        >
-                            Home
-                        </a>
+                    <Link
+                        to="/"
+                        className="text-emerald-400 hover:text-emerald-300"
+                    >
+                        Home
+                    </Link>
 
-                        <a
-                            href="#"
-                            className="text-slate-300 hover:text-white transition"
-                        >
-                            Products
-                        </a>
+                    <Link
+                        to="/products"
+                        className="text-slate-300 hover:text-white"
+                    >
+                        Products
+                    </Link>
 
-                        <a
-                            href="#"
-                            className="text-slate-300 hover:text-white transition"
-                        >
-                            Categories
-                        </a>
+                    <Link
+                        to="/wishlist"
+                        className="text-slate-300 hover:text-white"
+                    >
+                        Wishlist
+                    </Link>
 
-                        <a
-                            href="#"
-                            className="text-slate-300 hover:text-white transition"
-                        >
-                            Deals
-                        </a>
+                    <Link
+                        to="/cart"
+                        className="text-slate-300 hover:text-white"
+                    >
+                        Cart ({cart.length})
+                    </Link>
 
-                        <a
-                            href="#"
-                            className="text-slate-300 hover:text-white transition"
-                        >
-                            About
-                        </a>
+                </nav>
 
-                    </nav>
+                <Link
+                    to="/login"
+                    className="rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white transition hover:bg-emerald-600"
+                >
+                    Login
+                </Link>
 
-                    <button className="rounded-xl bg-emerald-500 px-7 py-3 font-semibold text-white transition-all duration-300 hover:bg-emerald-600 hover:shadow-lg hover:shadow-emerald-500/30">
-                        Login
-                    </button>
-
-                </div>
-            </Container>
+            </div>
         </header>
     );
 }

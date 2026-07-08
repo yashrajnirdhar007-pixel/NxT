@@ -6,15 +6,15 @@ export default function Logo() {
             <img
                 src={logo}
                 alt="NxT Logo"
-                className="h-30 w-30 object-contain"
+                className="h-16 w-16 object-contain"
             />
 
             <div>
-                <h1 className="text-4xl font-bold text-white tracking-wide">
+                <h1 className="text-4xl font-bold text-white">
                     NxT
                 </h1>
 
-                <p className="text-sm text-slate-400">
+                <p className="text-slate-400">
                     Smart Shopping
                 </p>
             </div>
