@@ -1,7 +1,15 @@
-import { createContext, useContext, useState, ReactNode } from "react";
+import {
+    createContext,
+    useContext,
+    useState,
+    useEffect,
+} from "react";
+
+import type { ReactNode } from "react";
+import api from "../services/api";
 
 export interface CartItem {
-    id: number;
+    productId: number;
     name: string;
     price: number;
     image: string;
@@ -10,59 +18,114 @@ export interface CartItem {
 
 interface CartContextType {
     cart: CartItem[];
-    addToCart: (item: CartItem) => void;
-    removeFromCart: (id: number) => void;
-    increaseQuantity: (id: number) => void;
-    decreaseQuantity: (id: number) => void;
+    addToCart: (item: CartItem) => Promise<void>;
+    removeFromCart: (productId: number) => Promise<void>;
+    increaseQuantity: (productId: number) => void;
+    decreaseQuantity: (productId: number) => void;
 }
 
 const CartContext = createContext<CartContextType | null>(null);
 
-export function CartProvider({ children }: { children: ReactNode }) {
+export function CartProvider({
+    children,
+}: {
+    children: ReactNode;
+}) {
     const [cart, setCart] = useState<CartItem[]>([]);
 
-    // Add Product
-    const addToCart = (item: CartItem) => {
-        setCart((prevCart) => {
-            const existingItem = prevCart.find((p) => p.id === item.id);
+    useEffect(() => {
+        loadCart();
+    }, []);
 
-            if (existingItem) {
-                return prevCart.map((p) =>
-                    p.id === item.id
-                        ? { ...p, quantity: p.quantity + 1 }
-                        : p
-                );
+    const loadCart = async () => {
+        try {
+            const token = localStorage.getItem("token");
+
+            if (!token) return;
+
+            const response = await api.get("/cart", {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            setCart(response.data.cart || []);
+        } catch (error) {
+            console.log("Load Cart Error:", error);
+        }
+    };
+
+    const addToCart = async (item: CartItem) => {
+        try {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                alert("Please login first");
+                return;
             }
 
-            return [...prevCart, item];
-        });
+            const response = await api.post(
+                "/cart/add",
+                {
+                    productId: item.productId,
+                    name: item.name,
+                    price: item.price,
+                    image: item.image,
+                },
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
+
+            setCart(response.data.cart);
+        } catch (error) {
+            console.log("Add Cart Error:", error);
+        }
     };
 
-    // Remove Product
-    const removeFromCart = (id: number) => {
-        setCart((prevCart) =>
-            prevCart.filter((item) => item.id !== id)
-        );
+    const removeFromCart = async (productId: number) => {
+        try {
+            const token = localStorage.getItem("token");
+
+            const response = await api.delete(
+                `/cart/${productId}`,
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                }
+            );
+
+            setCart(response.data.cart);
+        } catch (error) {
+            console.log("Remove Cart Error:", error);
+        }
     };
 
-    // Increase Quantity
-    const increaseQuantity = (id: number) => {
-        setCart((prevCart) =>
-            prevCart.map((item) =>
-                item.id === id
-                    ? { ...item, quantity: item.quantity + 1 }
+    const increaseQuantity = (productId: number) => {
+        setCart((prev) =>
+            prev.map((item) =>
+                item.productId === productId
+                    ? {
+                        ...item,
+                        quantity: item.quantity + 1,
+                    }
                     : item
             )
         );
     };
 
-    // Decrease Quantity
-    const decreaseQuantity = (id: number) => {
-        setCart((prevCart) =>
-            prevCart
+    const decreaseQuantity = (productId: number) => {
+        setCart((prev) =>
+            prev
                 .map((item) =>
-                    item.id === id
-                        ? { ...item, quantity: item.quantity - 1 }
+                    item.productId === productId
+                        ? {
+                            ...item,
+                            quantity: item.quantity - 1,
+                        }
                         : item
                 )
                 .filter((item) => item.quantity > 0)
@@ -88,7 +151,9 @@ export function useCart() {
     const context = useContext(CartContext);
 
     if (!context) {
-        throw new Error("useCart must be used inside CartProvider");
+        throw new Error(
+            "useCart must be used inside CartProvider"
+        );
     }
 
     return context;

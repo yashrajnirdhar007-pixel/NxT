@@ -1,0 +1,34 @@
+export default function Newsletter() {
+    return (
+        <section className="bg-[#020817] py-24">
+            <div className="mx-auto max-w-5xl rounded-3xl bg-gradient-to-r from-emerald-500 to-cyan-500 p-12 text-center">
+
+                <h2 className="text-5xl font-bold text-white">
+                    Stay Updated
+                </h2>
+
+                <p className="mt-6 text-lg text-white/90">
+                    Subscribe to receive the latest products, exclusive offers,
+                    discounts, and technology news.
+                </p>
+
+                <div className="mx-auto mt-10 flex max-w-2xl flex-col gap-4 md:flex-row">
+
+                    <input
+                        type="email"
+                        placeholder="Enter your email address"
+                        className="flex-1 rounded-xl px-6 py-4 text-lg outline-none"
+                    />
+
+                    <button
+                        className="rounded-xl bg-black px-8 py-4 font-bold text-white transition hover:bg-slate-900"
+                    >
+                        Subscribe
+                    </button>
+
+                </div>
+
+            </div>
+        </section>
+    );
+}

@@ -40,7 +40,7 @@ export default function CartPage() {
 
                             {cart.map((item) => (
                                 <div
-                                    key={item.id}
+                                    key={item.productId}
                                     className="flex items-center justify-between rounded-3xl bg-slate-900 p-6"
                                 >
                                     <div className="flex items-center gap-6">
@@ -66,7 +66,9 @@ export default function CartPage() {
                                     <div className="flex items-center gap-3">
 
                                         <button
-                                            onClick={() => decreaseQuantity(item.id)}
+                                            onClick={() =>
+                                                decreaseQuantity(item.productId)
+                                            }
                                             className="rounded-lg bg-slate-700 px-4 py-2 text-white"
                                         >
                                             -
@@ -77,7 +79,9 @@ export default function CartPage() {
                                         </span>
 
                                         <button
-                                            onClick={() => increaseQuantity(item.id)}
+                                            onClick={() =>
+                                                increaseQuantity(item.productId)
+                                            }
                                             className="rounded-lg bg-emerald-500 px-4 py-2 text-white"
                                         >
                                             +
@@ -86,7 +90,9 @@ export default function CartPage() {
                                     </div>
 
                                     <button
-                                        onClick={() => removeFromCart(item.id)}
+                                        onClick={() =>
+                                            removeFromCart(item.productId)
+                                        }
                                         className="rounded-xl bg-red-500 px-5 py-3 text-white hover:bg-red-600"
                                     >
                                         Remove
