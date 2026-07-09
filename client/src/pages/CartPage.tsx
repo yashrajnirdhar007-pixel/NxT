@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 import Navbar from "../components/common/Navbar";
 import { useCart } from "../context/CartContext";
 
@@ -56,7 +58,7 @@ export default function CartPage() {
                                             </h2>
 
                                             <p className="mt-2 text-emerald-400">
-                                                ₹{item.price}
+                                                ₹{item.price.toLocaleString()}
                                             </p>
 
                                         </div>
@@ -117,9 +119,12 @@ export default function CartPage() {
 
                             </div>
 
-                            <button className="mt-8 w-full rounded-2xl bg-emerald-500 py-4 text-xl font-bold text-white hover:bg-emerald-600">
+                            <Link
+                                to="/checkout"
+                                className="mt-8 block w-full rounded-2xl bg-emerald-500 py-4 text-center text-xl font-bold text-white transition hover:bg-emerald-600"
+                            >
                                 Proceed to Checkout
-                            </button>
+                            </Link>
 
                         </div>
                     </>
