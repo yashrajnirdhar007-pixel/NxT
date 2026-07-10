@@ -11,6 +11,7 @@ type ProductProps = {
     name: string;
     price: number;
     rating: number;
+    category?: string;
 };
 
 export default function ProductCard({
@@ -19,6 +20,7 @@ export default function ProductCard({
     name,
     price,
     rating,
+    category,
 }: ProductProps) {
     const { addToCart } = useCart();
 
@@ -31,64 +33,89 @@ export default function ProductCard({
     const wishlisted = isInWishlist(id);
 
     return (
-        <div className="group rounded-3xl border border-slate-800 bg-slate-900 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-emerald-500 hover:shadow-2xl hover:shadow-emerald-500/20">
+        <div className="group overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 transition-all duration-300 hover:-translate-y-2 hover:border-emerald-500 hover:shadow-2xl hover:shadow-emerald-500/20">
 
-            {/* Wishlist Button */}
-            <div className="mb-4 flex justify-end">
-                <button
-                    onClick={() => {
-                        if (wishlisted) {
-                            removeFromWishlist(id);
-                        } else {
-                            addToWishlist({
-                                productId: id,
-                                name,
-                                image,
-                                price,
-                            });
-                        }
-                    }}
-                >
-                    {wishlisted ? (
-                        <FaHeart className="text-2xl text-red-500" />
-                    ) : (
-                        <FiHeart className="text-2xl text-slate-400 hover:text-red-500" />
-                    )}
-                </button>
-            </div>
+            {/* Image */}
 
             <Link to={`/product/${id}`}>
-                <div className="mb-6 flex h-48 items-center justify-center rounded-2xl bg-slate-800 text-7xl">
-                    {image}
+
+                <div className="relative flex h-64 items-center justify-center overflow-hidden bg-slate-800">
+
+                    <img
+                        src={image}
+                        alt={name}
+                        className="h-full w-full object-contain p-5 transition duration-300 group-hover:scale-105"
+                    />
+
                 </div>
 
-                <h2 className="text-center text-2xl font-bold text-white">
-                    {name}
-                </h2>
-
-                <p className="mt-3 text-center text-xl font-semibold text-emerald-400">
-                    ₹{price.toLocaleString()}
-                </p>
-
-                <p className="mt-2 text-center text-yellow-400">
-                    ⭐ {rating}
-                </p>
             </Link>
 
-            <button
-                onClick={() =>
-                    addToCart({
-                        productId: id,
-                        name,
-                        image,
-                        price,
-                        quantity: 1,
-                    })
-                }
-                className="mt-6 w-full rounded-xl bg-emerald-500 py-3 font-semibold text-white transition hover:bg-emerald-600"
-            >
-                🛒 Add to Cart
-            </button>
+            <div className="p-6">
+
+                <div className="mb-4 flex items-center justify-between">
+
+                    <span className="rounded-full bg-yellow-500/20 px-3 py-1 text-sm font-semibold text-yellow-400">
+                        ⭐ {rating}
+                    </span>
+
+                    <button
+                        onClick={() => {
+                            if (wishlisted) {
+                                removeFromWishlist(id);
+                            } else {
+                                addToWishlist({
+                                    productId: id,
+                                    name,
+                                    image,
+                                    price,
+                                });
+                            }
+                        }}
+                    >
+                        {wishlisted ? (
+                            <FaHeart className="text-2xl text-red-500" />
+                        ) : (
+                            <FiHeart className="text-2xl text-slate-400 hover:text-red-500" />
+                        )}
+                    </button>
+
+                </div>
+
+                <Link to={`/product/${id}`}>
+
+                    <h2 className="text-2xl font-bold text-white">
+                        {name}
+                    </h2>
+
+                    {category && (
+                        <p className="mt-2 text-slate-400">
+                            {category}
+                        </p>
+                    )}
+
+                    <p className="mt-5 text-3xl font-bold text-emerald-400">
+                        ₹{price.toLocaleString()}
+                    </p>
+
+                </Link>
+
+                <button
+                    onClick={() =>
+                        addToCart({
+                            productId: id,
+                            name,
+                            image,
+                            price,
+                            quantity: 1,
+                        })
+                    }
+                    className="mt-6 w-full rounded-xl bg-emerald-500 py-4 text-lg font-bold text-white transition hover:bg-emerald-600"
+                >
+                    🛒 Add to Cart
+                </button>
+
+            </div>
 
         </div>
     );

@@ -22,6 +22,8 @@ interface CartContextType {
     removeFromCart: (productId: number) => Promise<void>;
     increaseQuantity: (productId: number) => void;
     decreaseQuantity: (productId: number) => void;
+    clearCart: () => void;
+    loadCart: () => Promise<void>;
 }
 
 const CartContext = createContext<CartContextType | null>(null);
@@ -132,6 +134,10 @@ export function CartProvider({
         );
     };
 
+    const clearCart = () => {
+        setCart([]);
+    };
+
     return (
         <CartContext.Provider
             value={{
@@ -140,6 +146,8 @@ export function CartProvider({
                 removeFromCart,
                 increaseQuantity,
                 decreaseQuantity,
+                clearCart,
+                loadCart,
             }}
         >
             {children}

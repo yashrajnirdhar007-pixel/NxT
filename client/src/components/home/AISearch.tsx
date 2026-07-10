@@ -1,6 +1,26 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { FiSearch } from "react-icons/fi";
 
 export default function AISearch() {
+    const navigate = useNavigate();
+
+    const [search, setSearch] = useState("");
+
+    const handleSearch = () => {
+        if (search.trim() === "") return;
+
+        navigate(
+            `/products?search=${encodeURIComponent(search)}`
+        );
+    };
+
+    const quickSearch = (text: string) => {
+        navigate(
+            `/products?search=${encodeURIComponent(text)}`
+        );
+    };
+
     return (
         <section className="bg-[#020817] py-24">
             <div className="mx-auto max-w-7xl px-6">
@@ -15,12 +35,14 @@ export default function AISearch() {
 
                         <h2 className="mt-6 text-5xl font-bold text-white">
                             Find Products
-                            <span className="text-emerald-400"> Smarter</span>
+                            <span className="text-emerald-400">
+                                {" "}
+                                Smarter
+                            </span>
                         </h2>
 
                         <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-400">
-                            Describe what you need in plain English and let AI help you
-                            discover the perfect product.
+                            Describe what you need in plain English and let AI help you discover the perfect product.
                         </p>
 
                     </div>
@@ -36,13 +58,25 @@ export default function AISearch() {
 
                             <input
                                 type="text"
+                                value={search}
+                                onChange={(e) =>
+                                    setSearch(e.target.value)
+                                }
+                                onKeyDown={(e) => {
+                                    if (e.key === "Enter") {
+                                        handleSearch();
+                                    }
+                                }}
                                 placeholder="Example: Gaming laptop under ₹80,000"
                                 className="w-full rounded-l-2xl border border-slate-700 bg-slate-950 py-5 pl-14 pr-4 text-white outline-none focus:border-emerald-400"
                             />
 
                         </div>
 
-                        <button className="rounded-r-2xl bg-emerald-500 px-8 font-semibold text-white transition hover:bg-emerald-600">
+                        <button
+                            onClick={handleSearch}
+                            className="rounded-r-2xl bg-emerald-500 px-8 font-semibold text-white transition hover:bg-emerald-600"
+                        >
                             Ask AI
                         </button>
 
@@ -50,15 +84,30 @@ export default function AISearch() {
 
                     <div className="mt-10 flex flex-wrap justify-center gap-4">
 
-                        <button className="rounded-full border border-slate-700 px-4 py-2 text-slate-300 hover:border-emerald-400 hover:text-emerald-400">
-                            📱 Best Phone under ₹25K
+                        <button
+                            onClick={() =>
+                                quickSearch("Best Phone")
+                            }
+                            className="rounded-full border border-slate-700 px-4 py-2 text-slate-300 hover:border-emerald-400 hover:text-emerald-400"
+                        >
+                            📱 Best Phone
                         </button>
 
-                        <button className="rounded-full border border-slate-700 px-4 py-2 text-slate-300 hover:border-emerald-400 hover:text-emerald-400">
+                        <button
+                            onClick={() =>
+                                quickSearch("Laptop")
+                            }
+                            className="rounded-full border border-slate-700 px-4 py-2 text-slate-300 hover:border-emerald-400 hover:text-emerald-400"
+                        >
                             💻 Coding Laptop
                         </button>
 
-                        <button className="rounded-full border border-slate-700 px-4 py-2 text-slate-300 hover:border-emerald-400 hover:text-emerald-400">
+                        <button
+                            onClick={() =>
+                                quickSearch("Sony")
+                            }
+                            className="rounded-full border border-slate-700 px-4 py-2 text-slate-300 hover:border-emerald-400 hover:text-emerald-400"
+                        >
                             🎧 Wireless Headphones
                         </button>
 
