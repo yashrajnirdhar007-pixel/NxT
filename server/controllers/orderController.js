@@ -1,9 +1,12 @@
 const Order = require("../models/Order");
 const User = require("../models/User");
 
+// ===============================
 // Place Order
+// ===============================
 const placeOrder = async (req, res) => {
     try {
+
         const user = await User.findById(req.user.id);
 
         if (!user) {
@@ -27,16 +30,20 @@ const placeOrder = async (req, res) => {
             city,
             state,
             pincode,
+            paymentMethod,
+            paymentId,
         } = req.body;
 
         const totalPrice = user.cart.reduce(
-            (total, item) => total + item.price * item.quantity,
+            (sum, item) => sum + item.price * item.quantity,
             0
         );
 
         const order = await Order.create({
             user: user._id,
+
             items: user.cart,
+
             shippingAddress: {
                 fullName,
                 phone,
@@ -45,36 +52,50 @@ const placeOrder = async (req, res) => {
                 state,
                 pincode,
             },
+
             totalPrice,
-            paymentMethod: "Cash on Delivery",
+
+            paymentMethod,
+
+            paymentId: paymentId || "",
+
+            orderStatus: "Pending",
         });
 
-        // Empty the user's cart
+        // Clear Cart
         user.cart = [];
         await user.save();
 
         res.status(201).json({
             success: true,
-            message: "Order placed successfully",
+            message: "Order Placed Successfully",
             order,
         });
 
     } catch (error) {
-        console.error(error);
+
+        console.log(error);
 
         res.status(500).json({
             success: false,
             message: "Server Error",
         });
+
     }
 };
 
+// ===============================
 // Get My Orders
+// ===============================
 const getMyOrders = async (req, res) => {
+
     try {
+
         const orders = await Order.find({
             user: req.user.id,
-        }).sort({ createdAt: -1 });
+        }).sort({
+            createdAt: -1,
+        });
 
         res.status(200).json({
             success: true,
@@ -82,13 +103,16 @@ const getMyOrders = async (req, res) => {
         });
 
     } catch (error) {
-        console.error(error);
+
+        console.log(error);
 
         res.status(500).json({
             success: false,
             message: "Server Error",
         });
+
     }
+
 };
 
 module.exports = {

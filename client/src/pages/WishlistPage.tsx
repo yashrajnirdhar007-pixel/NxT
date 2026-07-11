@@ -30,24 +30,38 @@ export default function WishlistPage() {
                     <div className="space-y-6">
 
                         {wishlist.map((item) => (
+
                             <div
                                 key={item.productId}
                                 className="flex items-center justify-between rounded-3xl bg-slate-900 p-6"
                             >
+
                                 <div className="flex items-center gap-6">
 
-                                    <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-slate-800 text-5xl">
-                                        {item.image}
+                                    <div className="flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl bg-slate-800">
+
+                                        <img
+                                            src={item.image}
+                                            alt={item.name}
+                                            className="h-full w-full object-contain p-2"
+                                            onError={(e) => {
+                                                e.currentTarget.src =
+                                                    "https://placehold.co/150x150?text=No+Image";
+                                            }}
+                                        />
+
                                     </div>
 
                                     <div>
+
                                         <h2 className="text-2xl font-bold text-white">
                                             {item.name}
                                         </h2>
 
-                                        <p className="mt-2 text-emerald-400">
+                                        <p className="mt-2 text-emerald-400 text-xl">
                                             ₹{item.price.toLocaleString()}
                                         </p>
+
                                     </div>
 
                                 </div>
@@ -64,7 +78,7 @@ export default function WishlistPage() {
                                                 quantity: 1,
                                             })
                                         }
-                                        className="rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white hover:bg-emerald-600"
+                                        className="rounded-xl bg-emerald-500 px-6 py-3 font-semibold text-white transition hover:bg-emerald-600"
                                     >
                                         🛒 Add to Cart
                                     </button>
@@ -73,7 +87,7 @@ export default function WishlistPage() {
                                         onClick={() =>
                                             removeFromWishlist(item.productId)
                                         }
-                                        className="rounded-xl bg-red-500 px-6 py-3 font-semibold text-white hover:bg-red-600"
+                                        className="rounded-xl bg-red-500 px-6 py-3 font-semibold text-white transition hover:bg-red-600"
                                     >
                                         Remove
                                     </button>
@@ -81,6 +95,7 @@ export default function WishlistPage() {
                                 </div>
 
                             </div>
+
                         ))}
 
                     </div>

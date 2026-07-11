@@ -35,6 +35,13 @@ export default function CartPage() {
                         <p className="mt-4 text-slate-400">
                             Add products to your cart.
                         </p>
+
+                        <Link
+                            to="/products"
+                            className="mt-8 inline-block rounded-xl bg-emerald-500 px-8 py-3 font-bold text-white hover:bg-emerald-600"
+                        >
+                            Continue Shopping
+                        </Link>
                     </div>
                 ) : (
                     <>
@@ -47,9 +54,11 @@ export default function CartPage() {
                                 >
                                     <div className="flex items-center gap-6">
 
-                                        <div className="flex h-24 w-24 items-center justify-center rounded-2xl bg-slate-800 text-5xl">
-                                            {item.image}
-                                        </div>
+                                        <img
+                                            src={item.image}
+                                            alt={item.name}
+                                            className="h-24 w-24 rounded-2xl bg-slate-800 object-contain p-2"
+                                        />
 
                                         <div>
 
@@ -73,10 +82,10 @@ export default function CartPage() {
                                             }
                                             className="rounded-lg bg-slate-700 px-4 py-2 text-white"
                                         >
-                                            -
+                                            −
                                         </button>
 
-                                        <span className="text-xl text-white">
+                                        <span className="w-8 text-center text-xl text-white">
                                             {item.quantity}
                                         </span>
 
@@ -84,7 +93,7 @@ export default function CartPage() {
                                             onClick={() =>
                                                 increaseQuantity(item.productId)
                                             }
-                                            className="rounded-lg bg-emerald-500 px-4 py-2 text-white"
+                                            className="rounded-lg bg-emerald-500 px-4 py-2 text-white hover:bg-emerald-600"
                                         >
                                             +
                                         </button>
@@ -95,7 +104,7 @@ export default function CartPage() {
                                         onClick={() =>
                                             removeFromCart(item.productId)
                                         }
-                                        className="rounded-xl bg-red-500 px-5 py-3 text-white hover:bg-red-600"
+                                        className="rounded-xl bg-red-500 px-5 py-3 text-white transition hover:bg-red-600"
                                     >
                                         Remove
                                     </button>
@@ -120,10 +129,10 @@ export default function CartPage() {
                             </div>
 
                             <Link
-                                to="/checkout"
+                                to="/address"
                                 className="mt-8 block w-full rounded-2xl bg-emerald-500 py-4 text-center text-xl font-bold text-white transition hover:bg-emerald-600"
                             >
-                                Proceed to Checkout
+                                Continue to Address →
                             </Link>
 
                         </div>

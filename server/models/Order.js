@@ -32,11 +32,19 @@ const orderSchema = new mongoose.Schema(
             required: true,
         },
 
+        // Payment Method
         paymentMethod: {
             type: String,
             default: "Cash on Delivery",
         },
 
+        // Razorpay Payment ID
+        paymentId: {
+            type: String,
+            default: "",
+        },
+
+        // Order Status
         orderStatus: {
             type: String,
             default: "Pending",

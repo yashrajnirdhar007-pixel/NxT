@@ -7,7 +7,10 @@ import CartPage from "../pages/CartPage";
 import WishlistPage from "../pages/WishlistPage";
 import LoginPage from "../pages/LoginPage";
 import RegisterPage from "../pages/RegisterPage";
-import CheckoutPage from "../pages/CheckoutPage";
+
+import AddressPage from "../pages/AddressPage";
+import PaymentPage from "../pages/PaymentPage";
+import ReviewOrderPage from "../pages/ReviewOrderPage";
 import OrdersPage from "../pages/OrdersPage";
 import OrderSuccessPage from "../pages/OrderSuccessPage";
 
@@ -45,34 +48,44 @@ export default function AppRoutes() {
                     element={<WishlistPage />}
                 />
 
-                {/* Login */}
+                {/* Authentication */}
                 <Route
                     path="/login"
                     element={<LoginPage />}
                 />
 
-                {/* Register */}
                 <Route
                     path="/register"
                     element={<RegisterPage />}
                 />
 
-                {/* Checkout */}
+                {/* Amazon Checkout Flow */}
+
                 <Route
-                    path="/checkout"
-                    element={<CheckoutPage />}
+                    path="/address"
+                    element={<AddressPage />}
                 />
 
-                {/* Orders */}
                 <Route
-                    path="/orders"
-                    element={<OrdersPage />}
+                    path="/payment"
+                    element={<PaymentPage />}
                 />
 
-                {/* Order Success */}
+                <Route
+                    path="/review-order"
+                    element={<ReviewOrderPage />}
+                />
+
                 <Route
                     path="/order-success"
                     element={<OrderSuccessPage />}
+                />
+
+                {/* Orders */}
+
+                <Route
+                    path="/orders"
+                    element={<OrdersPage />}
                 />
 
             </Routes>

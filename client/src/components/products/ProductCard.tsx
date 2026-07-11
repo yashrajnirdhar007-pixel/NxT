@@ -32,23 +32,29 @@ export default function ProductCard({
 
     const wishlisted = isInWishlist(id);
 
+    console.log("Product:", name);
+    console.log("Image:", image);
+
     return (
         <div className="group overflow-hidden rounded-3xl border border-slate-800 bg-slate-900 transition-all duration-300 hover:-translate-y-2 hover:border-emerald-500 hover:shadow-2xl hover:shadow-emerald-500/20">
 
-            {/* Image */}
-
             <Link to={`/product/${id}`}>
-
                 <div className="relative flex h-64 items-center justify-center overflow-hidden bg-slate-800">
 
                     <img
                         src={image}
                         alt={name}
                         className="h-full w-full object-contain p-5 transition duration-300 group-hover:scale-105"
+                        onLoad={() => console.log("✅ Loaded:", image)}
+                        onError={(e) => {
+                            console.log("❌ Failed:", image);
+
+                            e.currentTarget.src =
+                                "https://placehold.co/500x500?text=Image+Missing";
+                        }}
                     />
 
                 </div>
-
             </Link>
 
             <div className="p-6">
@@ -83,7 +89,6 @@ export default function ProductCard({
                 </div>
 
                 <Link to={`/product/${id}`}>
-
                     <h2 className="text-2xl font-bold text-white">
                         {name}
                     </h2>
@@ -97,7 +102,6 @@ export default function ProductCard({
                     <p className="mt-5 text-3xl font-bold text-emerald-400">
                         ₹{price.toLocaleString()}
                     </p>
-
                 </Link>
 
                 <button
